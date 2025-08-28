@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { HiMenu, HiX } from "react-icons/hi";
 import { Button } from "./ui/Button";
 import { useSmoothScroll, useScrollSpy } from "../lib/hooks";
@@ -38,14 +38,20 @@ const Navigation: React.FC = () => {
             initial={{ y: -100 }}
             animate={{ y: 0 }}
             className={cn(
-                "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+                "fixed top-0 right-0 left-0 z-50 transition-all duration-300",
                 isScrolled
-                    ? "bg-background/80 backdrop-blur-md border-b border-border shadow-lg"
+                    ? "border-b border-border bg-background/80 shadow-lg backdrop-blur-md"
                     : "bg-transparent"
             )}
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center h-16">
+            <div
+                className={`
+                  mx-auto max-w-7xl px-4
+                  sm:px-6
+                  lg:px-8
+                `}
+            >
+                <div className="flex h-16 items-center justify-between">
                     {/* Logo */}
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
@@ -55,7 +61,10 @@ const Navigation: React.FC = () => {
                     >
                         <button
                             onClick={() => scrollToSection("hero")}
-                            className="text-xl font-bold text-foreground hover:text-primary transition-colors"
+                            className={`
+                              text-xl font-bold text-foreground transition-colors
+                              hover:text-primary
+                            `}
                         >
                             {portfolioData.personalInfo.name
                                 .split(" ")
@@ -69,7 +78,12 @@ const Navigation: React.FC = () => {
                     </motion.div>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden md:block">
+                    <div
+                        className={`
+                          hidden
+                          md:block
+                        `}
+                    >
                         <div className="ml-10 flex items-baseline space-x-8">
                             {portfolioData.navigation.map((item, index) => (
                                 <motion.button
@@ -79,17 +93,25 @@ const Navigation: React.FC = () => {
                                     transition={{ delay: 0.1 * index }}
                                     onClick={() => handleNavClick(item.href)}
                                     className={cn(
-                                        "px-3 py-2 text-sm font-medium transition-all duration-200 relative",
+                                        `
+                                          relative px-3 py-2 text-sm font-medium transition-all
+                                          duration-200
+                                        `,
                                         activeSection === item.id
                                             ? "text-primary"
-                                            : "text-foreground hover:text-primary"
+                                            : `
+                                              text-foreground
+                                              hover:text-primary
+                                            `
                                     )}
                                 >
                                     {item.label}
                                     {activeSection === item.id && (
                                         <motion.div
                                             layoutId="activeSection"
-                                            className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary"
+                                            className={`
+                                              absolute right-0 bottom-0 left-0 h-0.5 bg-primary
+                                            `}
                                             transition={{
                                                 type: "spring",
                                                 stiffness: 380,
@@ -146,9 +168,12 @@ const Navigation: React.FC = () => {
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.3 }}
-                        className="md:hidden bg-background/95 backdrop-blur-md border-b border-border"
+                        className={`
+                          border-b border-border bg-background/95 backdrop-blur-md
+                          md:hidden
+                        `}
                     >
-                        <div className="px-2 pt-2 pb-3 space-y-1">
+                        <div className="space-y-1 px-2 pt-2 pb-3">
                             {portfolioData.navigation.map((item, index) => (
                                 <motion.button
                                     key={item.id}
@@ -157,10 +182,16 @@ const Navigation: React.FC = () => {
                                     transition={{ delay: 0.1 * index }}
                                     onClick={() => handleNavClick(item.href)}
                                     className={cn(
-                                        "block px-3 py-2 text-base font-medium w-full text-left transition-colors duration-200",
+                                        `
+                                          block w-full px-3 py-2 text-left text-base font-medium
+                                          transition-colors duration-200
+                                        `,
                                         activeSection === item.id
-                                            ? "text-primary bg-primary/10"
-                                            : "text-foreground hover:text-primary hover:bg-accent"
+                                            ? "bg-primary/10 text-primary"
+                                            : `
+                                              text-foreground
+                                              hover:bg-accent hover:text-primary
+                                            `
                                     )}
                                 >
                                     {item.label}

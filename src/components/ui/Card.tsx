@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { cn } from "../../lib/utils";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -67,7 +67,7 @@ const CardTitle = React.forwardRef<HTMLParagraphElement, CardTitleProps>(
         <h3
             ref={ref}
             className={cn(
-                "text-2xl font-semibold leading-none tracking-tight",
+                "text-2xl leading-none font-semibold tracking-tight",
                 className
             )}
             {...props}

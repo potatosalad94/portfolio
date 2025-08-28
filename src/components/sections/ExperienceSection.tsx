@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { FaCalendarAlt, FaMapMarkerAlt, FaCheck } from "react-icons/fa";
 import { Card } from "../ui/Card";
 import { portfolioData } from "../../data/portfolio-data";
@@ -50,7 +50,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
     return (
         <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 bg-border h-full">
+            <div className="absolute left-1/2 h-full w-1 -translate-x-1/2 transform bg-border">
                 <motion.div
                     variants={timelineVariants}
                     initial="hidden"
@@ -66,10 +66,14 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
                 whileInView={{ scale: 1, opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.2 + 0.5 }}
-                className="absolute left-1/2 top-8 transform -translate-x-1/2 -translate-y-1/2 z-10"
+                className="absolute top-8 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 transform"
             >
-                <div className="w-4 h-4 bg-primary rounded-full border-4 border-background shadow-lg">
-                    <div className="w-full h-full bg-primary rounded-full animate-pulse" />
+                <div
+                    className={`
+                      h-4 w-4 rounded-full border-4 border-background bg-primary shadow-lg
+                    `}
+                >
+                    <div className="h-full w-full animate-pulse rounded-full bg-primary" />
                 </div>
             </motion.div>
 
@@ -79,30 +83,45 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-8 ${
-                    !isLast ? "mb-16" : ""
-                }`}
+                className={`
+                  grid grid-cols-1 gap-8
+                  lg:grid-cols-2
+                  ${!isLast ? "mb-16" : ""}
+                `}
             >
                 {/* Content */}
-                <div className={`${isEven ? "lg:order-1" : "lg:order-2"}`}>
+                <div
+                    className={`
+                      ${isEven ? "lg:order-1" : "lg:order-2"}
+                    `}
+                >
                     <Card
                         variant="elevated"
-                        className="h-full group hover:shadow-xl transition-all duration-300"
+                        className={`
+                          group h-full transition-all duration-300
+                          hover:shadow-xl
+                        `}
                     >
                         <div className="p-6">
                             {/* Company Logo and Header */}
-                            <div className="flex items-start gap-4 mb-4">
+                            <div className="mb-4 flex items-start gap-4">
                                 {experience.logo && (
                                     <div className="flex-shrink-0">
                                         <img
                                             src={experience.logo}
                                             alt={`${experience.company} logo`}
-                                            className="w-12 h-12 rounded-lg object-cover"
+                                            className="h-12 w-12 rounded-lg object-cover"
                                         />
                                     </div>
                                 )}
                                 <div className="flex-grow">
-                                    <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
+                                    <h3
+                                        className={`
+                                          text-xl font-bold text-foreground transition-colors
+                                          duration-300
+                                          group-hover:text-primary
+                                        `}
+                                    >
                                         {experience.position}
                                     </h3>
                                     <p className="text-lg font-semibold text-primary">
@@ -112,28 +131,28 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
                             </div>
 
                             {/* Duration and Location */}
-                            <div className="flex flex-wrap gap-4 mb-4 text-sm text-muted-foreground">
+                            <div className="mb-4 flex flex-wrap gap-4 text-sm text-muted-foreground">
                                 <div className="flex items-center gap-2">
-                                    <FaCalendarAlt className="w-4 h-4" />
+                                    <FaCalendarAlt className="h-4 w-4" />
                                     <span>
                                         {experience.duration.start} -{" "}
                                         {experience.duration.end}
                                     </span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <FaMapMarkerAlt className="w-4 h-4" />
+                                    <FaMapMarkerAlt className="h-4 w-4" />
                                     <span>{experience.location}</span>
                                 </div>
                             </div>
 
                             {/* Description */}
-                            <p className="text-muted-foreground mb-6 leading-relaxed">
+                            <p className="mb-6 leading-relaxed text-muted-foreground">
                                 {experience.description}
                             </p>
 
                             {/* Achievements */}
                             <div className="mb-6">
-                                <h4 className="text-sm font-semibold text-foreground mb-3">
+                                <h4 className="mb-3 text-sm font-semibold text-foreground">
                                     Key Achievements:
                                 </h4>
                                 <ul className="space-y-2">
@@ -154,9 +173,16 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
                                                         achievementIndex * 0.1 +
                                                         0.8,
                                                 }}
-                                                className="flex items-start gap-3 text-sm text-muted-foreground"
+                                                className={`
+                                                  flex items-start gap-3 text-sm
+                                                  text-muted-foreground
+                                                `}
                                             >
-                                                <FaCheck className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                                                <FaCheck
+                                                    className={`
+                                                      mt-0.5 h-4 w-4 flex-shrink-0 text-primary
+                                                    `}
+                                                />
                                                 <span>{achievement}</span>
                                             </motion.li>
                                         )
@@ -166,7 +192,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
 
                             {/* Technologies */}
                             <div>
-                                <h4 className="text-sm font-semibold text-foreground mb-3">
+                                <h4 className="mb-3 text-sm font-semibold text-foreground">
                                     Technologies Used:
                                 </h4>
                                 <div className="flex flex-wrap gap-2">
@@ -190,7 +216,10 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
                                                         techIndex * 0.05 +
                                                         1,
                                                 }}
-                                                className="px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full"
+                                                className={`
+                                                  rounded-full bg-primary/10 px-3 py-1 text-xs
+                                                  font-medium text-primary
+                                                `}
                                             >
                                                 {tech}
                                             </motion.span>
@@ -204,9 +233,11 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
 
                 {/* Spacer for timeline alignment */}
                 <div
-                    className={`hidden lg:block ${
-                        isEven ? "lg:order-2" : "lg:order-1"
-                    }`}
+                    className={`
+                      hidden
+                      lg:block
+                      ${isEven ? "lg:order-2" : "lg:order-1"}
+                    `}
                 />
             </motion.div>
         </div>
@@ -217,27 +248,38 @@ const ExperienceSection: React.FC = () => {
     const experiences = portfolioData.experiences;
 
     return (
-        <section id="experience" className="py-20 bg-background">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="experience" className="bg-background py-20">
+            <div
+                className={`
+                  mx-auto max-w-7xl px-4
+                  sm:px-6
+                  lg:px-8
+                `}
+            >
                 {/* Section Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="text-center mb-16"
+                    className="mb-16 text-center"
                 >
-                    <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                    <h2
+                        className={`
+                          mb-4 text-3xl font-bold text-foreground
+                          md:text-4xl
+                        `}
+                    >
                         Professional Experience
                     </h2>
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
                         My journey through different roles and companies,
                         building expertise and delivering results
                     </p>
                 </motion.div>
 
                 {/* Timeline */}
-                <div className="relative max-w-6xl mx-auto">
+                <div className="relative mx-auto max-w-6xl">
                     {experiences.map((experience, index) => (
                         <ExperienceCard
                             key={experience.id}
@@ -254,7 +296,11 @@ const ExperienceSection: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.5 }}
-                    className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+                    className={`
+                      mt-20 grid grid-cols-1 gap-6
+                      md:grid-cols-2
+                      lg:grid-cols-4
+                    `}
                 >
                     <Card variant="outlined" className="text-center">
                         <div className="p-6">
@@ -263,7 +309,7 @@ const ExperienceSection: React.FC = () => {
                                 whileInView={{ scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.6, delay: 0.7 }}
-                                className="text-3xl font-bold text-primary mb-2"
+                                className="mb-2 text-3xl font-bold text-primary"
                             >
                                 5+
                             </motion.div>
@@ -280,7 +326,7 @@ const ExperienceSection: React.FC = () => {
                                 whileInView={{ scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.6, delay: 0.8 }}
-                                className="text-3xl font-bold text-primary mb-2"
+                                className="mb-2 text-3xl font-bold text-primary"
                             >
                                 {experiences.length}
                             </motion.div>
@@ -295,7 +341,7 @@ const ExperienceSection: React.FC = () => {
                                 whileInView={{ scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.6, delay: 0.9 }}
-                                className="text-3xl font-bold text-primary mb-2"
+                                className="mb-2 text-3xl font-bold text-primary"
                             >
                                 50+
                             </motion.div>
@@ -312,7 +358,7 @@ const ExperienceSection: React.FC = () => {
                                 whileInView={{ scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.6, delay: 1.0 }}
-                                className="text-3xl font-bold text-primary mb-2"
+                                className="mb-2 text-3xl font-bold text-primary"
                             >
                                 100K+
                             </motion.div>

@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import {
     FaGithub,
     FaLinkedin,
@@ -40,7 +40,7 @@ const HeroSection: React.FC = () => {
             opacity: 1,
             transition: {
                 duration: 0.6,
-                ease: "easeOut",
+                ease: "easeOut" as const,
             },
         },
     };
@@ -52,7 +52,7 @@ const HeroSection: React.FC = () => {
             opacity: 1,
             transition: {
                 duration: 0.8,
-                ease: "easeOut",
+                ease: "easeOut" as const,
             },
         },
     };
@@ -62,17 +62,21 @@ const HeroSection: React.FC = () => {
         transition: {
             duration: 4,
             repeat: Infinity,
-            ease: "easeInOut",
+            ease: "easeInOut" as const,
         },
     };
 
     return (
         <section
             id="hero"
-            className="min-h-screen flex items-center justify-center relative overflow-hidden"
+            className="relative flex min-h-screen items-center justify-center overflow-hidden"
         >
             {/* Background Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-secondary/10" />
+            <div
+                className={`
+                  absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-secondary/10
+                `}
+            />
 
             {/* Animated Background Elements */}
             <motion.div
@@ -85,7 +89,7 @@ const HeroSection: React.FC = () => {
                     repeat: Infinity,
                     ease: "linear",
                 }}
-                className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl"
+                className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-primary/5 blur-3xl"
             />
             <motion.div
                 animate={{
@@ -97,10 +101,18 @@ const HeroSection: React.FC = () => {
                     repeat: Infinity,
                     ease: "linear",
                 }}
-                className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-3xl"
+                className={`
+                  absolute right-1/4 bottom-1/4 h-96 w-96 rounded-full bg-secondary/5 blur-3xl
+                `}
             />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div
+                className={`
+                  relative z-10 mx-auto max-w-7xl px-4
+                  sm:px-6
+                  lg:px-8
+                `}
+            >
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
@@ -116,11 +128,17 @@ const HeroSection: React.FC = () => {
                             animate={floatingAnimation}
                             className="relative"
                         >
-                            <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden ring-4 ring-primary/20 shadow-2xl">
+                            <div
+                                className={`
+                                  h-32 w-32 overflow-hidden rounded-full shadow-2xl ring-4
+                                  ring-primary/20
+                                  md:h-40 md:w-40
+                                `}
+                            >
                                 <img
                                     src={personalInfo.avatar}
                                     alt={personalInfo.name}
-                                    className="w-full h-full object-cover"
+                                    className="h-full w-full object-cover"
                                 />
                             </div>
                             <motion.div
@@ -141,16 +159,29 @@ const HeroSection: React.FC = () => {
                     {/* Name and Title */}
                     <motion.h1
                         variants={itemVariants}
-                        className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-4"
+                        className={`
+                          mb-4 text-4xl font-bold text-foreground
+                          md:text-6xl
+                          lg:text-7xl
+                        `}
                     >
-                        <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        <span
+                            className={`
+                              bg-gradient-to-r from-primary to-secondary bg-clip-text
+                              text-transparent
+                            `}
+                        >
                             {personalInfo.name}
                         </span>
                     </motion.h1>
 
                     <motion.h2
                         variants={itemVariants}
-                        className="text-xl md:text-2xl lg:text-3xl text-muted-foreground mb-6"
+                        className={`
+                          mb-6 text-xl text-muted-foreground
+                          md:text-2xl
+                          lg:text-3xl
+                        `}
                     >
                         {personalInfo.title}
                     </motion.h2>
@@ -158,7 +189,10 @@ const HeroSection: React.FC = () => {
                     {/* Tagline */}
                     <motion.p
                         variants={itemVariants}
-                        className="text-lg md:text-xl text-foreground/80 mb-8 max-w-2xl mx-auto"
+                        className={`
+                          mx-auto mb-8 max-w-2xl text-lg text-foreground/80
+                          md:text-xl
+                        `}
                     >
                         {personalInfo.tagline}
                     </motion.p>
@@ -166,7 +200,10 @@ const HeroSection: React.FC = () => {
                     {/* Bio */}
                     <motion.p
                         variants={itemVariants}
-                        className="text-base md:text-lg text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed"
+                        className={`
+                          mx-auto mb-10 max-w-3xl text-base leading-relaxed text-muted-foreground
+                          md:text-lg
+                        `}
                     >
                         {personalInfo.bio}
                     </motion.p>
@@ -174,7 +211,10 @@ const HeroSection: React.FC = () => {
                     {/* CTA Buttons */}
                     <motion.div
                         variants={itemVariants}
-                        className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+                        className={`
+                          mb-12 flex flex-col justify-center gap-4
+                          sm:flex-row
+                        `}
                     >
                         <Button
                             size="lg"
@@ -202,7 +242,7 @@ const HeroSection: React.FC = () => {
                     {/* Social Links */}
                     <motion.div
                         variants={itemVariants}
-                        className="flex justify-center space-x-6 mb-16"
+                        className="mb-16 flex justify-center space-x-6"
                     >
                         {personalInfo.socialLinks.map((social, index) => {
                             const IconComponent =
@@ -217,9 +257,13 @@ const HeroSection: React.FC = () => {
                                     rel="noopener noreferrer"
                                     whileHover={{ scale: 1.2, y: -2 }}
                                     whileTap={{ scale: 0.9 }}
-                                    className="p-3 text-muted-foreground hover:text-primary transition-colors duration-200 hover:bg-primary/10 rounded-full"
+                                    className={`
+                                      rounded-full p-3 text-muted-foreground transition-colors
+                                      duration-200
+                                      hover:bg-primary/10 hover:text-primary
+                                    `}
                                 >
-                                    <IconComponent className="w-6 h-6" />
+                                    <IconComponent className="h-6 w-6" />
                                 </motion.a>
                             );
                         })}
@@ -230,16 +274,19 @@ const HeroSection: React.FC = () => {
                         variants={itemVariants}
                         className="flex flex-col items-center"
                     >
-                        <p className="text-sm text-muted-foreground mb-4">
+                        <p className="mb-4 text-sm text-muted-foreground">
                             Scroll to explore
                         </p>
                         <motion.button
                             onClick={() => scrollToSection("tech-stack")}
                             animate={{ y: [0, 8, 0] }}
                             transition={{ duration: 2, repeat: Infinity }}
-                            className="p-2 text-primary hover:text-primary/80 transition-colors"
+                            className={`
+                              p-2 text-primary transition-colors
+                              hover:text-primary/80
+                            `}
                         >
-                            <FaChevronDown className="w-6 h-6" />
+                            <FaChevronDown className="h-6 w-6" />
                         </motion.button>
                     </motion.div>
                 </motion.div>

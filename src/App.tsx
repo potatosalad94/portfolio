@@ -28,8 +28,8 @@ function App() {
                 >
                     <div className="text-center">
                         <p className="text-muted-foreground">
-                            © {new Date().getFullYear()} Alex Johnson. Built
-                            with React, TypeScript, and Tailwind CSS.
+                            © {new Date().getFullYear()} Rémi Achji. Built with
+                            React, TypeScript, and Tailwind CSS.
                         </p>
                     </div>
                 </div>

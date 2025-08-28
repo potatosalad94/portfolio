@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import {
     FaGithub,
     FaExternalLinkAlt,
@@ -47,29 +47,39 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             }}
             onHoverStart={() => setIsHovered(true)}
             onHoverEnd={() => setIsHovered(false)}
-            className={`${project.featured ? "md:col-span-2" : ""}`}
+            className={`
+              ${project.featured ? "md:col-span-2" : ""}
+            `}
         >
             <Card
                 variant="outlined"
-                className="overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 h-full"
+                className={`
+                  group h-full cursor-pointer overflow-hidden transition-all duration-300
+                  hover:shadow-xl hover:shadow-primary/10
+                `}
             >
                 {/* Project Image */}
                 <div className="relative overflow-hidden">
                     <motion.img
                         src={project.thumbnail}
                         alt={project.title}
-                        className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
+                        className={`
+                          h-48 w-full object-cover transition-transform duration-500
+                          group-hover:scale-110
+                        `}
                         whileHover={{ scale: 1.05 }}
                     />
 
                     {/* Status Badge */}
                     <div className="absolute top-4 left-4">
                         <span
-                            className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium border ${
-                                statusColors[project.status]
-                            }`}
+                            className={`
+                              inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs
+                              font-medium
+                              ${statusColors[project.status]}
+                            `}
                         >
-                            <StatusIcon className="w-3 h-3" />
+                            <StatusIcon className="h-3 w-3" />
                             {project.status.charAt(0).toUpperCase() +
                                 project.status.slice(1).replace("-", " ")}
                         </span>
@@ -78,8 +88,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                     {/* Featured Badge */}
                     {project.featured && (
                         <div className="absolute top-4 right-4">
-                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-primary/20 text-primary border border-primary/30">
-                                <FaStar className="w-3 h-3" />
+                            <span
+                                className={`
+                                  inline-flex items-center gap-1 rounded-full border
+                                  border-primary/30 bg-primary/20 px-3 py-1 text-xs font-medium
+                                  text-primary
+                                `}
+                            >
+                                <FaStar className="h-3 w-3" />
                                 Featured
                             </span>
                         </div>
@@ -90,13 +106,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: isHovered ? 1 : 0 }}
                         transition={{ duration: 0.3 }}
-                        className="absolute inset-0 bg-black/70 flex items-center justify-center gap-4"
+                        className={`
+                          absolute inset-0 flex items-center justify-center gap-4 bg-black/70
+                        `}
                     >
                         {project.links.demo && (
                             <Button
                                 size="sm"
                                 leftIcon={
-                                    <FaExternalLinkAlt className="w-4 h-4" />
+                                    <FaExternalLinkAlt className="h-4 w-4" />
                                 }
                                 onClick={() =>
                                     window.open(project.links.demo, "_blank")
@@ -109,7 +127,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                             <Button
                                 variant="outline"
                                 size="sm"
-                                leftIcon={<FaGithub className="w-4 h-4" />}
+                                leftIcon={<FaGithub className="h-4 w-4" />}
                                 onClick={() =>
                                     window.open(project.links.github, "_blank")
                                 }
@@ -122,13 +140,18 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
 
                 {/* Project Content */}
                 <div className="p-6">
-                    <div className="flex justify-between items-start mb-3">
-                        <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
+                    <div className="mb-3 flex items-start justify-between">
+                        <h3
+                            className={`
+                              text-xl font-bold text-foreground transition-colors duration-300
+                              group-hover:text-primary
+                            `}
+                        >
                             {project.title}
                         </h3>
                     </div>
 
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
+                    <p className="mb-4 leading-relaxed text-muted-foreground">
                         {project.description}
                     </p>
 
@@ -148,7 +171,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                                             techIndex * 0.05 +
                                             0.5,
                                     }}
-                                    className="px-3 py-1 bg-muted text-muted-foreground text-xs font-medium rounded-full hover:bg-primary/10 hover:text-primary transition-colors duration-200"
+                                    className={`
+                                      rounded-full bg-muted px-3 py-1 text-xs font-medium
+                                      text-muted-foreground transition-colors duration-200
+                                      hover:bg-primary/10 hover:text-primary
+                                    `}
                                 >
                                     {tech}
                                 </motion.span>
@@ -159,7 +186,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                     {/* Features List */}
                     {project.features && project.features.length > 0 && (
                         <div className="mb-4">
-                            <h4 className="text-sm font-semibold text-foreground mb-2">
+                            <h4 className="mb-2 text-sm font-semibold text-foreground">
                                 Key Features:
                             </h4>
                             <ul className="space-y-1">
@@ -168,9 +195,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                                     .map((feature, featureIndex) => (
                                         <li
                                             key={featureIndex}
-                                            className="text-sm text-muted-foreground flex items-center gap-2"
+                                            className={`
+                                              flex items-center gap-2 text-sm text-muted-foreground
+                                            `}
                                         >
-                                            <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />
+                                            <div
+                                                className={`
+                                                  h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary
+                                                `}
+                                            />
                                             {feature}
                                         </li>
                                     ))}
@@ -191,7 +224,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                                 variant="ghost"
                                 size="sm"
                                 leftIcon={
-                                    <FaExternalLinkAlt className="w-4 h-4" />
+                                    <FaExternalLinkAlt className="h-4 w-4" />
                                 }
                                 onClick={() =>
                                     window.open(project.links.demo, "_blank")
@@ -205,7 +238,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                             <Button
                                 variant="ghost"
                                 size="sm"
-                                leftIcon={<FaGithub className="w-4 h-4" />}
+                                leftIcon={<FaGithub className="h-4 w-4" />}
                                 onClick={() =>
                                     window.open(project.links.github, "_blank")
                                 }
@@ -260,20 +293,31 @@ const ProjectsSection: React.FC = () => {
     ];
 
     return (
-        <section id="projects" className="py-20 bg-muted/30">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="projects" className="bg-muted/30 py-20">
+            <div
+                className={`
+                  mx-auto max-w-7xl px-4
+                  sm:px-6
+                  lg:px-8
+                `}
+            >
                 {/* Section Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="text-center mb-16"
+                    className="mb-16 text-center"
                 >
-                    <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                    <h2
+                        className={`
+                          mb-4 text-3xl font-bold text-foreground
+                          md:text-4xl
+                        `}
+                    >
                         Featured Projects
                     </h2>
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
                         A showcase of my best work, demonstrating various skills
                         and technologies
                     </p>
@@ -285,7 +329,7 @@ const ProjectsSection: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: 0.2 }}
-                    className="flex flex-wrap justify-center gap-4 mb-12"
+                    className="mb-12 flex flex-wrap justify-center gap-4"
                 >
                     {filters.map((filterOption) => (
                         <Button
@@ -299,7 +343,11 @@ const ProjectsSection: React.FC = () => {
                             className="min-w-0"
                         >
                             {filterOption.label}
-                            <span className="ml-2 px-2 py-0.5 bg-primary/20 text-primary text-xs rounded-full">
+                            <span
+                                className={`
+                                  ml-2 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary
+                                `}
+                            >
                                 {filterOption.count}
                             </span>
                         </Button>
@@ -314,7 +362,11 @@ const ProjectsSection: React.FC = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
                         transition={{ duration: 0.5 }}
-                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                        className={`
+                          grid grid-cols-1 gap-8
+                          md:grid-cols-2
+                          lg:grid-cols-3
+                        `}
                     >
                         {filteredProjects.map((project, index) => (
                             <ProjectCard
@@ -331,7 +383,7 @@ const ProjectsSection: React.FC = () => {
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="text-center py-12"
+                        className="py-12 text-center"
                     >
                         <p className="text-muted-foreground">
                             No projects found for the selected filter.
@@ -345,16 +397,21 @@ const ProjectsSection: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.5 }}
-                    className="text-center mt-16"
+                    className="mt-16 text-center"
                 >
-                    <p className="text-muted-foreground mb-6">
+                    <p className="mb-6 text-muted-foreground">
                         Interested in working together or want to see more
                         projects?
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <div
+                        className={`
+                          flex flex-col justify-center gap-4
+                          sm:flex-row
+                        `}
+                    >
                         <Button size="lg">
                             View All on GitHub
-                            <FaGithub className="ml-2 w-5 h-5" />
+                            <FaGithub className="ml-2 h-5 w-5" />
                         </Button>
                         <Button variant="outline" size="lg">
                             Get In Touch

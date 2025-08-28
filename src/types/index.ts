@@ -48,6 +48,28 @@ export interface Experience {
     logo?: string;
 }
 
+export interface Education {
+    id: string;
+    institution: string;
+    degree: string;
+    field?: string;
+    duration: {
+        start: string;
+        end: string;
+    };
+    location: string;
+    description?: string;
+    logo?: string;
+}
+
+export interface Certificate {
+    id: string;
+    name: string;
+    issuer: string;
+    date: string;
+    description?: string;
+}
+
 export interface Project {
     id: string;
     title: string;
@@ -83,6 +105,8 @@ export interface PortfolioData {
     personalInfo: PersonalInfo;
     technologies: Technology[];
     experiences: Experience[];
+    education: Education[];
+    certificates: Certificate[];
     projects: Project[];
     navigation: NavigationItem[];
 }

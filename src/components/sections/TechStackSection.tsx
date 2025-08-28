@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import {
     FaReact,
     FaNodeJs,
@@ -8,6 +8,16 @@ import {
     FaGitAlt,
     FaDocker,
     FaAws,
+    FaHtml5,
+    FaCss3Alt,
+    FaBootstrap,
+    FaJs,
+    FaConnectdevelop,
+    FaWifi,
+    FaDatabase,
+    FaGithub,
+    FaJira,
+    FaWindows,
 } from "react-icons/fa";
 import {
     SiTypescript,
@@ -20,7 +30,11 @@ import {
     SiRedis,
     SiFigma,
     SiSketch,
+    SiRedux,
+    SiAdobe,
+    // SiMicrosoftoffice,
 } from "react-icons/si";
+
 import { Card } from "../ui/Card";
 import { portfolioData } from "../../data/portfolio-data";
 import type { TechCategory, Technology } from "../../types";
@@ -33,6 +47,16 @@ const techIcons = {
     FaGitAlt,
     FaDocker,
     FaAws,
+    FaHtml5,
+    FaCss3Alt,
+    FaBootstrap,
+    FaJs,
+    FaConnectdevelop,
+    FaWifi,
+    FaDatabase,
+    FaGithub,
+    FaJira,
+    FaWindows,
     SiTypescript,
     SiNextdotjs,
     SiTailwindcss,
@@ -43,6 +67,8 @@ const techIcons = {
     SiRedis,
     SiFigma,
     SiSketch,
+    SiRedux,
+    SiAdobe,
 };
 
 interface SkillCardProps {
@@ -66,7 +92,10 @@ const SkillCard: React.FC<SkillCardProps> = ({ tech, index }) => {
         >
             <Card
                 variant="outlined"
-                className="group cursor-pointer transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10"
+                className={`
+                  group cursor-pointer transition-all duration-300
+                  hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10
+                `}
             >
                 <div className="flex flex-col items-center p-6">
                     {/* Icon */}
@@ -76,26 +105,34 @@ const SkillCard: React.FC<SkillCardProps> = ({ tech, index }) => {
                             rotate: [0, -10, 10, 0],
                             transition: { duration: 0.5 },
                         }}
-                        className="mb-4 p-3 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300"
+                        className={`
+                          mb-4 rounded-full bg-primary/10 p-3 transition-colors duration-300
+                          group-hover:bg-primary/20
+                        `}
                     >
-                        <IconComponent className="w-8 h-8 text-primary" />
+                        <IconComponent className="h-8 w-8 text-primary" />
                     </motion.div>
 
                     {/* Name */}
-                    <h3 className="font-semibold text-lg mb-2 text-center group-hover:text-primary transition-colors duration-300">
+                    <h3
+                        className={`
+                          mb-2 text-center text-lg font-semibold transition-colors duration-300
+                          group-hover:text-primary
+                        `}
+                    >
                         {tech.name}
                     </h3>
 
                     {/* Description */}
                     {tech.description && (
-                        <p className="text-sm text-muted-foreground text-center mb-4 line-clamp-2">
+                        <p className="mb-4 line-clamp-2 text-center text-sm text-muted-foreground">
                             {tech.description}
                         </p>
                     )}
 
                     {/* Proficiency Bar */}
                     <div className="w-full">
-                        <div className="flex justify-between items-center mb-2">
+                        <div className="mb-2 flex items-center justify-between">
                             <span className="text-sm font-medium">
                                 Proficiency
                             </span>
@@ -103,7 +140,7 @@ const SkillCard: React.FC<SkillCardProps> = ({ tech, index }) => {
                                 {tech.proficiency}%
                             </span>
                         </div>
-                        <div className="w-full bg-muted rounded-full h-2 overflow-hidden">
+                        <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                             <motion.div
                                 initial={{ width: 0 }}
                                 whileInView={{ width: `${tech.proficiency}%` }}
@@ -113,7 +150,9 @@ const SkillCard: React.FC<SkillCardProps> = ({ tech, index }) => {
                                     delay: index * 0.1 + 0.5,
                                     ease: "easeOut",
                                 }}
-                                className="h-full bg-gradient-to-r from-primary to-secondary rounded-full"
+                                className={`
+                                  h-full rounded-full bg-gradient-to-r from-primary to-secondary
+                                `}
                             />
                         </div>
                     </div>
@@ -163,20 +202,31 @@ const TechStackSection: React.FC = () => {
     };
 
     return (
-        <section id="tech-stack" className="py-20 bg-muted/30">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="tech-stack" className="bg-muted/30 py-20">
+            <div
+                className={`
+                  mx-auto max-w-7xl px-4
+                  sm:px-6
+                  lg:px-8
+                `}
+            >
                 {/* Section Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="text-center mb-16"
+                    className="mb-16 text-center"
                 >
-                    <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                    <h2
+                        className={`
+                          mb-4 text-3xl font-bold text-foreground
+                          md:text-4xl
+                        `}
+                    >
                         Tech Stack & Skills
                     </h2>
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
                         Technologies and tools I use to bring ideas to life
                     </p>
                 </motion.div>
@@ -187,18 +237,27 @@ const TechStackSection: React.FC = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="flex flex-wrap justify-center gap-4 mb-12"
+                    className="mb-12 flex flex-wrap justify-center gap-4"
                 >
                     {categories.map((category) => (
                         <motion.button
                             key={category}
                             variants={categoryVariants}
                             onClick={() => setSelectedCategory(category)}
-                            className={`px-6 py-3 rounded-full font-medium transition-all duration-300 ${
-                                selectedCategory === category
-                                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
-                                    : "bg-background text-foreground hover:bg-primary/10 hover:text-primary border border-border"
-                            }`}
+                            className={`
+                              rounded-full px-6 py-3 font-medium transition-all duration-300
+                              ${
+                                  selectedCategory === category
+                                      ? `
+                                        bg-primary text-primary-foreground shadow-lg
+                                        shadow-primary/25
+                                      `
+                                      : `
+                                        border border-border bg-background text-foreground
+                                        hover:bg-primary/10 hover:text-primary
+                                      `
+                              }
+                            `}
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                         >
@@ -215,7 +274,12 @@ const TechStackSection: React.FC = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
                         transition={{ duration: 0.5 }}
-                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+                        className={`
+                          grid grid-cols-1 gap-6
+                          md:grid-cols-2
+                          lg:grid-cols-3
+                          xl:grid-cols-4
+                        `}
                     >
                         {filteredTechnologies.map((tech, index) => (
                             <SkillCard
@@ -233,7 +297,10 @@ const TechStackSection: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.5 }}
-                    className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8"
+                    className={`
+                      mt-16 grid grid-cols-1 gap-8
+                      md:grid-cols-3
+                    `}
                 >
                     <Card variant="outlined" className="text-center">
                         <div className="p-6">
@@ -242,7 +309,7 @@ const TechStackSection: React.FC = () => {
                                 whileInView={{ scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.6, delay: 0.7 }}
-                                className="text-3xl font-bold text-primary mb-2"
+                                className="mb-2 text-3xl font-bold text-primary"
                             >
                                 {technologies.length}+
                             </motion.div>
@@ -259,7 +326,7 @@ const TechStackSection: React.FC = () => {
                                 whileInView={{ scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.6, delay: 0.8 }}
-                                className="text-3xl font-bold text-primary mb-2"
+                                className="mb-2 text-3xl font-bold text-primary"
                             >
                                 5+
                             </motion.div>
@@ -276,7 +343,7 @@ const TechStackSection: React.FC = () => {
                                 whileInView={{ scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.6, delay: 0.9 }}
-                                className="text-3xl font-bold text-primary mb-2"
+                                className="mb-2 text-3xl font-bold text-primary"
                             >
                                 50+
                             </motion.div>
