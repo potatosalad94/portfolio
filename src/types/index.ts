@@ -20,7 +20,7 @@ export interface Technology {
     id: string;
     name: string;
     category: TechCategory;
-    proficiency: number; // 0-100
+    // proficiency: number; // 0-100
     icon: string;
     description?: string;
 }

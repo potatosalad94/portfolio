@@ -90,48 +90,32 @@ const SkillCard: React.FC<SkillCardProps> = ({ tech, index }) => {
                 ease: "easeOut",
             }}
         >
-            <Card
-                variant="outlined"
-                className={`
-                  group cursor-pointer transition-all duration-300
-                  hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10
-                `}
-            >
-                <div className="flex flex-col items-center p-6">
-                    {/* Icon */}
-                    <motion.div
-                        whileHover={{
-                            scale: 1.1,
-                            rotate: [0, -10, 10, 0],
-                            transition: { duration: 0.5 },
-                        }}
-                        className={`
-                          mb-4 rounded-full bg-primary/10 p-3 transition-colors duration-300
-                          group-hover:bg-primary/20
-                        `}
-                    >
-                        <IconComponent className="h-8 w-8 text-primary" />
-                    </motion.div>
+            <Card variant="outlined" className={`h-full`}>
+                <div className="flex h-full flex-col items-center p-6">
+                    {/* Top section with icon and name */}
+                    <div className="flex flex-col items-center">
+                        {/* Icon */}
+                        <div className={`mb-4 rounded-full bg-primary/10 p-3`}>
+                            <IconComponent className="h-8 w-8 text-primary" />
+                        </div>
 
-                    {/* Name */}
-                    <h3
-                        className={`
-                          mb-2 text-center text-lg font-semibold transition-colors duration-300
-                          group-hover:text-primary
-                        `}
-                    >
-                        {tech.name}
-                    </h3>
+                        {/* Name */}
+                        <h3
+                            className={`mb-3 text-center text-lg font-semibold`}
+                        >
+                            {tech.name}
+                        </h3>
+                    </div>
 
-                    {/* Description */}
-                    {tech.description && (
-                        <p className="mb-4 line-clamp-2 text-center text-sm text-muted-foreground">
-                            {tech.description}
+                    {/* Description with fixed height */}
+                    <div className="flex min-h-[3rem] flex-1 items-start justify-center">
+                        <p className="line-clamp-2 text-center text-sm text-muted-foreground">
+                            {tech.description || ""}
                         </p>
-                    )}
+                    </div>
 
                     {/* Proficiency Bar */}
-                    <div className="w-full">
+                    {/* <div className="w-full">
                         <div className="mb-2 flex items-center justify-between">
                             <span className="text-sm font-medium">
                                 Proficiency
@@ -155,7 +139,7 @@ const SkillCard: React.FC<SkillCardProps> = ({ tech, index }) => {
                                 `}
                             />
                         </div>
-                    </div>
+                    </div> */}
                 </div>
             </Card>
         </motion.div>
@@ -267,7 +251,7 @@ const TechStackSection: React.FC = () => {
                 </motion.div>
 
                 {/* Technologies Grid */}
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="popLayout">
                     <motion.div
                         key={selectedCategory}
                         initial={{ opacity: 0, y: 20 }}
@@ -292,7 +276,7 @@ const TechStackSection: React.FC = () => {
                 </AnimatePresence>
 
                 {/* Stats */}
-                <motion.div
+                {/* <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -352,7 +336,7 @@ const TechStackSection: React.FC = () => {
                             </p>
                         </div>
                     </Card>
-                </motion.div>
+                </motion.div> */}
             </div>
         </section>
     );

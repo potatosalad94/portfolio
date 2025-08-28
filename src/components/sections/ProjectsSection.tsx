@@ -19,8 +19,6 @@ interface ProjectCardProps {
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
-    const [isHovered, setIsHovered] = useState(false);
-
     const statusColors = {
         completed: "bg-green-500/20 text-green-600 border-green-500/30",
         "in-progress": "bg-yellow-500/20 text-yellow-600 border-yellow-500/30",
@@ -45,8 +43,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                 delay: index * 0.1,
                 ease: "easeOut",
             }}
-            onHoverStart={() => setIsHovered(true)}
-            onHoverEnd={() => setIsHovered(false)}
             className={`
               ${project.featured ? "md:col-span-2" : ""}
             `}
@@ -54,20 +50,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             <Card
                 variant="outlined"
                 className={`
-                  group h-full cursor-pointer overflow-hidden transition-all duration-300
-                  hover:shadow-xl hover:shadow-primary/10
+                  h-full overflow-hidden
                 `}
             >
                 {/* Project Image */}
                 <div className="relative overflow-hidden">
-                    <motion.img
+                    <img
                         src={project.thumbnail}
                         alt={project.title}
                         className={`
-                          h-48 w-full object-cover transition-transform duration-500
-                          group-hover:scale-110
+                          h-48 w-full object-cover
                         `}
-                        whileHover={{ scale: 1.05 }}
                     />
 
                     {/* Status Badge */}
@@ -100,42 +93,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                             </span>
                         </div>
                     )}
-
-                    {/* Overlay with Links */}
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: isHovered ? 1 : 0 }}
-                        transition={{ duration: 0.3 }}
-                        className={`
-                          absolute inset-0 flex items-center justify-center gap-4 bg-black/70
-                        `}
-                    >
-                        {project.links.demo && (
-                            <Button
-                                size="sm"
-                                leftIcon={
-                                    <FaExternalLinkAlt className="h-4 w-4" />
-                                }
-                                onClick={() =>
-                                    window.open(project.links.demo, "_blank")
-                                }
-                            >
-                                Demo
-                            </Button>
-                        )}
-                        {project.links.github && (
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                leftIcon={<FaGithub className="h-4 w-4" />}
-                                onClick={() =>
-                                    window.open(project.links.github, "_blank")
-                                }
-                            >
-                                Code
-                            </Button>
-                        )}
-                    </motion.div>
                 </div>
 
                 {/* Project Content */}
@@ -223,14 +180,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                             <Button
                                 variant="ghost"
                                 size="sm"
-                                leftIcon={
-                                    <FaExternalLinkAlt className="h-4 w-4" />
-                                }
                                 onClick={() =>
                                     window.open(project.links.demo, "_blank")
                                 }
                                 className="flex-1"
                             >
+                                <FaExternalLinkAlt className="h-4 w-4 mr-2" />
                                 Live Demo
                             </Button>
                         )}
@@ -238,12 +193,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                             <Button
                                 variant="ghost"
                                 size="sm"
-                                leftIcon={<FaGithub className="h-4 w-4" />}
                                 onClick={() =>
                                     window.open(project.links.github, "_blank")
                                 }
                                 className="flex-1"
                             >
+                                <FaGithub className="h-4 w-4 mr-2" />
                                 Source Code
                             </Button>
                         )}

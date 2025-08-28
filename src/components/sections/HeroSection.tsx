@@ -244,27 +244,21 @@ const HeroSection: React.FC = () => {
                         variants={itemVariants}
                         className="mb-16 flex justify-center space-x-6"
                     >
-                        {personalInfo.socialLinks.map((social, index) => {
+                        {personalInfo.socialLinks.map((social) => {
                             const IconComponent =
                                 socialIcons[
                                     social.icon as keyof typeof socialIcons
                                 ];
                             return (
-                                <motion.a
+                                <a
                                     key={social.platform}
                                     href={social.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    whileHover={{ scale: 1.2, y: -2 }}
-                                    whileTap={{ scale: 0.9 }}
-                                    className={`
-                                      rounded-full p-3 text-muted-foreground transition-colors
-                                      duration-200
-                                      hover:bg-primary/10 hover:text-primary
-                                    `}
+                                    className="rounded-full p-3 text-muted-foreground"
                                 >
                                     <IconComponent className="h-6 w-6" />
-                                </motion.a>
+                                </a>
                             );
                         })}
                     </motion.div>
@@ -281,10 +275,7 @@ const HeroSection: React.FC = () => {
                             onClick={() => scrollToSection("tech-stack")}
                             animate={{ y: [0, 8, 0] }}
                             transition={{ duration: 2, repeat: Infinity }}
-                            className={`
-                              p-2 text-primary transition-colors
-                              hover:text-primary/80
-                            `}
+                            className="p-2 text-primary"
                         >
                             <FaChevronDown className="h-6 w-6" />
                         </motion.button>

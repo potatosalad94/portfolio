@@ -12,10 +12,21 @@ import {
     FaDribbble,
     FaPaperPlane,
     FaCheckCircle,
+    FaSpinner,
 } from "react-icons/fa";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
-import { FormField } from "../ui/FormField";
+import { Input } from "../ui/input";
+import { Textarea } from "../ui/textarea";
+import {
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage,
+} from "../ui/form";
+
 import {
     contactFormSchema,
     type ContactFormSchema,
@@ -34,13 +45,7 @@ const ContactSection: React.FC = () => {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const { personalInfo } = portfolioData;
 
-    const {
-        register,
-        handleSubmit,
-        formState: { errors },
-        reset,
-        watch,
-    } = useForm<ContactFormSchema>({
+    const form = useForm<ContactFormSchema>({
         resolver: zodResolver(contactFormSchema),
         defaultValues: {
             name: "",
@@ -49,8 +54,6 @@ const ContactSection: React.FC = () => {
             message: "",
         },
     });
-
-    const watchedValues = watch();
 
     const onSubmit = async (data: ContactFormSchema) => {
         setIsSubmitting(true);
@@ -61,7 +64,7 @@ const ContactSection: React.FC = () => {
 
             console.log("Form submitted:", data);
             setIsSubmitted(true);
-            reset();
+            form.reset();
 
             // Reset success message after 5 seconds
             setTimeout(() => setIsSubmitted(false), 5000);
@@ -309,81 +312,115 @@ const ContactSection: React.FC = () => {
                                     </motion.div>
                                 )}
 
-                                <form
-                                    onSubmit={handleSubmit(onSubmit)}
-                                    className="space-y-6"
-                                >
-                                    <div
-                                        className={`
-                                          grid grid-cols-1 gap-6
-                                          md:grid-cols-2
-                                        `}
+                                <Form {...form}>
+                                    <form
+                                        onSubmit={form.handleSubmit(onSubmit)}
+                                        className="space-y-6"
                                     >
+                                        <div
+                                            className={`
+                                              grid grid-cols-1 gap-6
+                                              md:grid-cols-2
+                                            `}
+                                        >
+                                            <FormField
+                                                control={form.control}
+                                                name="name"
+                                                render={({ field }) => (
+                                                    <FormItem className="flex w-full flex-col">
+                                                        <FormLabel>
+                                                            Name*
+                                                        </FormLabel>
+                                                        <FormControl>
+                                                            <Input
+                                                                placeholder="Your full name"
+                                                                {...field}
+                                                            />
+                                                        </FormControl>
+                                                        <FormMessage />
+                                                    </FormItem>
+                                                )}
+                                            />
+                                            <FormField
+                                                control={form.control}
+                                                name="email"
+                                                render={({ field }) => (
+                                                    <FormItem className="flex w-full flex-col">
+                                                        <FormLabel>
+                                                            Email*
+                                                        </FormLabel>
+                                                        <FormControl>
+                                                            <Input
+                                                                type="email"
+                                                                placeholder="your.email@example.com"
+                                                                {...field}
+                                                            />
+                                                        </FormControl>
+                                                        <FormMessage />
+                                                    </FormItem>
+                                                )}
+                                            />
+                                        </div>
+
                                         <FormField
-                                            id="name"
-                                            label="Name"
-                                            type="text"
-                                            placeholder="Your full name"
-                                            value={watchedValues.name}
-                                            onChange={(value) => {}}
-                                            error={errors.name?.message}
-                                            required
-                                            {...register("name")}
+                                            control={form.control}
+                                            name="subject"
+                                            render={({ field }) => (
+                                                <FormItem className="flex w-full flex-col">
+                                                    <FormLabel>
+                                                        Subject*
+                                                    </FormLabel>
+                                                    <FormControl>
+                                                        <Input
+                                                            placeholder="What would you like to discuss?"
+                                                            {...field}
+                                                        />
+                                                    </FormControl>
+                                                    <FormMessage />
+                                                </FormItem>
+                                            )}
                                         />
+
                                         <FormField
-                                            id="email"
-                                            label="Email"
-                                            type="email"
-                                            placeholder="your.email@example.com"
-                                            value={watchedValues.email}
-                                            onChange={(value) => {}}
-                                            error={errors.email?.message}
-                                            required
-                                            {...register("email")}
+                                            control={form.control}
+                                            name="message"
+                                            render={({ field }) => (
+                                                <FormItem className="flex w-full flex-col">
+                                                    <FormLabel>
+                                                        Message*
+                                                    </FormLabel>
+                                                    <FormControl>
+                                                        <Textarea
+                                                            placeholder="Tell me about your project or what you'd like to discuss..."
+                                                            rows={6}
+                                                            {...field}
+                                                        />
+                                                    </FormControl>
+                                                    <FormMessage />
+                                                </FormItem>
+                                            )}
                                         />
-                                    </div>
 
-                                    <FormField
-                                        id="subject"
-                                        label="Subject"
-                                        type="text"
-                                        placeholder="What would you like to discuss?"
-                                        value={watchedValues.subject}
-                                        onChange={(value) => {}}
-                                        error={errors.subject?.message}
-                                        required
-                                        {...register("subject")}
-                                    />
-
-                                    <FormField
-                                        id="message"
-                                        label="Message"
-                                        type="textarea"
-                                        placeholder="Tell me about your project or what you'd like to discuss..."
-                                        value={watchedValues.message}
-                                        onChange={(value) => {}}
-                                        error={errors.message?.message}
-                                        required
-                                        rows={6}
-                                        {...register("message")}
-                                    />
-
-                                    <Button
-                                        type="submit"
-                                        size="lg"
-                                        className="w-full"
-                                        isLoading={isSubmitting}
-                                        leftIcon={
-                                            !isSubmitting ? (
-                                                <FaPaperPlane className="h-4 w-4" />
-                                            ) : undefined
-                                        }
-                                    >
-                                        {isSubmitting
-                                            ? "Sending..."
-                                            : "Send Message"}
-                                    </Button>
-                                </form>
+                                        <Button
+                                            type="submit"
+                                            size="lg"
+                                            className="w-full"
+                                            disabled={isSubmitting}
+                                        >
+                                            {isSubmitting ? (
+                                                <>
+                                                    <FaSpinner className="h-4 w-4 animate-spin" />
+                                                    Sending...
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <FaPaperPlane className="h-4 w-4" />
+                                                    Send Message
+                                                </>
+                                            )}
+                                        </Button>
+                                    </form>
+                                </Form>
                             </div>
                         </Card>
                     </motion.div>

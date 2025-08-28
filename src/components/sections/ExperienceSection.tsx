@@ -16,231 +16,175 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
     index,
     isLast,
 }) => {
-    const isEven = index % 2 === 0;
-
     const cardVariants = {
         hidden: {
             opacity: 0,
-            x: isEven ? -50 : 50,
-            y: 20,
+            y: 30,
+            scale: 0.95,
         },
         visible: {
             opacity: 1,
-            x: 0,
             y: 0,
+            scale: 1,
             transition: {
                 duration: 0.6,
-                delay: index * 0.2,
-                ease: "easeOut",
-            },
-        },
-    };
-
-    const timelineVariants = {
-        hidden: { height: 0 },
-        visible: {
-            height: "100%",
-            transition: {
-                duration: 0.8,
-                delay: index * 0.2 + 0.3,
+                delay: index * 0.15,
+                ease: "easeOut" as const,
             },
         },
     };
 
     return (
-        <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-1/2 h-full w-1 -translate-x-1/2 transform bg-border">
-                <motion.div
-                    variants={timelineVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    className="w-full bg-gradient-to-b from-primary to-secondary"
-                />
-            </div>
-
-            {/* Timeline dot */}
-            <motion.div
-                initial={{ scale: 0, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.2 + 0.5 }}
-                className="absolute top-8 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 transform"
-            >
-                <div
-                    className={`
-                      h-4 w-4 rounded-full border-4 border-background bg-primary shadow-lg
-                    `}
-                >
-                    <div className="h-full w-full animate-pulse rounded-full bg-primary" />
-                </div>
-            </motion.div>
-
-            {/* Experience Card */}
-            <motion.div
-                variants={cardVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className={`
-                  grid grid-cols-1 gap-8
-                  lg:grid-cols-2
-                  ${!isLast ? "mb-16" : ""}
-                `}
-            >
-                {/* Content */}
-                <div
-                    className={`
-                      ${isEven ? "lg:order-1" : "lg:order-2"}
-                    `}
-                >
-                    <Card
-                        variant="elevated"
-                        className={`
-                          group h-full transition-all duration-300
-                          hover:shadow-xl
-                        `}
-                    >
-                        <div className="p-6">
-                            {/* Company Logo and Header */}
-                            <div className="mb-4 flex items-start gap-4">
-                                {experience.logo && (
-                                    <div className="flex-shrink-0">
-                                        <img
-                                            src={experience.logo}
-                                            alt={`${experience.company} logo`}
-                                            className="h-12 w-12 rounded-lg object-cover"
-                                        />
-                                    </div>
-                                )}
-                                <div className="flex-grow">
-                                    <h3
-                                        className={`
-                                          text-xl font-bold text-foreground transition-colors
-                                          duration-300
-                                          group-hover:text-primary
-                                        `}
-                                    >
-                                        {experience.position}
-                                    </h3>
-                                    <p className="text-lg font-semibold text-primary">
-                                        {experience.company}
-                                    </p>
-                                </div>
+        <motion.div
+            variants={cardVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className={`
+              ${!isLast ? "mb-8" : ""}
+            `}
+        >
+            <Card variant="elevated" className="h-full">
+                <div className="p-6">
+                    {/* Header with better spacing */}
+                    <div className="mb-6">
+                        <div className="mb-2 flex items-start justify-between gap-4">
+                            <div className="flex-1">
+                                <h3
+                                    className={`
+                                      text-xl font-bold text-foreground transition-colors
+                                      duration-300
+                                      group-hover:text-primary
+                                    `}
+                                >
+                                    {experience.position}
+                                </h3>
+                                <p className="text-lg font-semibold text-primary">
+                                    {experience.company}
+                                </p>
                             </div>
+                            {experience.logo && (
+                                <div
+                                    className={`
+                                      hidden flex-shrink-0
+                                      sm:block
+                                    `}
+                                >
+                                    <img
+                                        src={experience.logo}
+                                        alt={`${experience.company} logo`}
+                                        className="h-12 w-12 rounded-lg object-cover shadow-sm"
+                                    />
+                                </div>
+                            )}
+                        </div>
 
-                            {/* Duration and Location */}
-                            <div className="mb-4 flex flex-wrap gap-4 text-sm text-muted-foreground">
-                                <div className="flex items-center gap-2">
-                                    <FaCalendarAlt className="h-4 w-4" />
-                                    <span>
-                                        {experience.duration.start} -{" "}
-                                        {experience.duration.end}
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <FaMapMarkerAlt className="h-4 w-4" />
-                                    <span>{experience.location}</span>
-                                </div>
+                        {/* Duration and Location */}
+                        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                            <div className="flex items-center gap-2">
+                                <FaCalendarAlt className="h-3.5 w-3.5" />
+                                <span className="font-medium">
+                                    {experience.duration.start} -{" "}
+                                    {experience.duration.end}
+                                </span>
                             </div>
-
-                            {/* Description */}
-                            <p className="mb-6 leading-relaxed text-muted-foreground">
-                                {experience.description}
-                            </p>
-
-                            {/* Achievements */}
-                            <div className="mb-6">
-                                <h4 className="mb-3 text-sm font-semibold text-foreground">
-                                    Key Achievements:
-                                </h4>
-                                <ul className="space-y-2">
-                                    {experience.achievements.map(
-                                        (achievement, achievementIndex) => (
-                                            <motion.li
-                                                key={achievementIndex}
-                                                initial={{ opacity: 0, x: -20 }}
-                                                whileInView={{
-                                                    opacity: 1,
-                                                    x: 0,
-                                                }}
-                                                viewport={{ once: true }}
-                                                transition={{
-                                                    duration: 0.4,
-                                                    delay:
-                                                        index * 0.2 +
-                                                        achievementIndex * 0.1 +
-                                                        0.8,
-                                                }}
-                                                className={`
-                                                  flex items-start gap-3 text-sm
-                                                  text-muted-foreground
-                                                `}
-                                            >
-                                                <FaCheck
-                                                    className={`
-                                                      mt-0.5 h-4 w-4 flex-shrink-0 text-primary
-                                                    `}
-                                                />
-                                                <span>{achievement}</span>
-                                            </motion.li>
-                                        )
-                                    )}
-                                </ul>
-                            </div>
-
-                            {/* Technologies */}
-                            <div>
-                                <h4 className="mb-3 text-sm font-semibold text-foreground">
-                                    Technologies Used:
-                                </h4>
-                                <div className="flex flex-wrap gap-2">
-                                    {experience.technologies.map(
-                                        (tech, techIndex) => (
-                                            <motion.span
-                                                key={techIndex}
-                                                initial={{
-                                                    opacity: 0,
-                                                    scale: 0.8,
-                                                }}
-                                                whileInView={{
-                                                    opacity: 1,
-                                                    scale: 1,
-                                                }}
-                                                viewport={{ once: true }}
-                                                transition={{
-                                                    duration: 0.3,
-                                                    delay:
-                                                        index * 0.2 +
-                                                        techIndex * 0.05 +
-                                                        1,
-                                                }}
-                                                className={`
-                                                  rounded-full bg-primary/10 px-3 py-1 text-xs
-                                                  font-medium text-primary
-                                                `}
-                                            >
-                                                {tech}
-                                            </motion.span>
-                                        )
-                                    )}
-                                </div>
+                            <div className="flex items-center gap-2">
+                                <FaMapMarkerAlt className="h-3.5 w-3.5" />
+                                <span>{experience.location}</span>
                             </div>
                         </div>
-                    </Card>
-                </div>
+                    </div>
 
-                {/* Spacer for timeline alignment */}
-                <div
-                    className={`
-                      hidden
-                      lg:block
-                      ${isEven ? "lg:order-2" : "lg:order-1"}
-                    `}
-                />
-            </motion.div>
-        </div>
+                    {/* Description */}
+                    <p className="mb-6 leading-relaxed text-muted-foreground">
+                        {experience.description}
+                    </p>
+
+                    {/* Achievements with improved styling */}
+                    <div className="mb-6">
+                        <h4
+                            className={`
+                              mb-3 text-sm font-semibold tracking-wide text-foreground uppercase
+                            `}
+                        >
+                            Key Achievements
+                        </h4>
+                        <ul className="space-y-3">
+                            {experience.achievements.map(
+                                (achievement, achievementIndex) => (
+                                    <motion.li
+                                        key={achievementIndex}
+                                        initial={{ opacity: 0, x: -20 }}
+                                        whileInView={{
+                                            opacity: 1,
+                                            x: 0,
+                                        }}
+                                        viewport={{ once: true }}
+                                        transition={{
+                                            duration: 0.4,
+                                            delay:
+                                                index * 0.15 +
+                                                achievementIndex * 0.08 +
+                                                0.5,
+                                        }}
+                                        className={`
+                                          flex items-start gap-3 text-sm leading-relaxed
+                                          text-muted-foreground
+                                        `}
+                                    >
+                                        <FaCheck
+                                            className={`mt-1 h-3.5 w-3.5 flex-shrink-0 text-primary`}
+                                        />
+                                        <span>{achievement}</span>
+                                    </motion.li>
+                                )
+                            )}
+                        </ul>
+                    </div>
+
+                    {/* Technologies */}
+                    <div>
+                        <h4
+                            className={`
+                              mb-3 text-sm font-semibold tracking-wide text-foreground uppercase
+                            `}
+                        >
+                            Technologies
+                        </h4>
+                        <div className="flex flex-wrap gap-2">
+                            {experience.technologies.map((tech, techIndex) => (
+                                <motion.span
+                                    key={techIndex}
+                                    initial={{
+                                        opacity: 0,
+                                        scale: 0.8,
+                                    }}
+                                    whileInView={{
+                                        opacity: 1,
+                                        scale: 1,
+                                    }}
+                                    viewport={{ once: true }}
+                                    transition={{
+                                        duration: 0.3,
+                                        delay:
+                                            index * 0.15 +
+                                            techIndex * 0.03 +
+                                            0.7,
+                                    }}
+                                    className={`
+                                      rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-medium
+                                      text-primary transition-colors
+                                      hover:bg-primary/20
+                                    `}
+                                >
+                                    {tech}
+                                </motion.span>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </Card>
+        </motion.div>
     );
 };
 
@@ -278,16 +222,18 @@ const ExperienceSection: React.FC = () => {
                     </p>
                 </motion.div>
 
-                {/* Timeline */}
-                <div className="relative mx-auto max-w-6xl">
-                    {experiences.map((experience, index) => (
-                        <ExperienceCard
-                            key={experience.id}
-                            experience={experience}
-                            index={index}
-                            isLast={index === experiences.length - 1}
-                        />
-                    ))}
+                {/* Experience Cards */}
+                <div className="mx-auto max-w-4xl">
+                    <div className="space-y-6">
+                        {experiences.map((experience, index) => (
+                            <ExperienceCard
+                                key={experience.id}
+                                experience={experience}
+                                index={index}
+                                isLast={index === experiences.length - 1}
+                            />
+                        ))}
+                    </div>
                 </div>
 
                 {/* Summary Stats */}

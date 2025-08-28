@@ -1,8 +1,8 @@
 import React from "react";
-import { motion } from "motion/react";
+import { motion, type HTMLMotionProps } from "motion/react";
 import { cn } from "../../lib/utils";
 
-export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CardProps extends Omit<HTMLMotionProps<"div">, "children"> {
     variant?: "default" | "elevated" | "outlined" | "ghost";
     hover?: boolean;
     children: React.ReactNode;
@@ -23,11 +23,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
         return (
             <motion.div
                 ref={ref}
-                className={cn(
-                    "rounded-lg p-6",
-                    cardVariants[variant],
-                    className
-                )}
+                className={cn("rounded-lg", cardVariants[variant], className)}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -62,7 +58,7 @@ CardHeader.displayName = "CardHeader";
 export interface CardTitleProps
     extends React.HTMLAttributes<HTMLHeadingElement> {}
 
-const CardTitle = React.forwardRef<HTMLParagraphElement, CardTitleProps>(
+const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
     ({ className, ...props }, ref) => (
         <h3
             ref={ref}
