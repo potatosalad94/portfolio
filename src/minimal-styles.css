@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* Minimal design system inspired by https://www.me.toinfinite.dev/ */
+:root {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    font-weight: 400;
+
+    /* Ultra-minimal color palette */
+    --radius: 0;
+    --background: #ffffff;
+    --foreground: #000000;
+    --card: #ffffff;
+    --card-foreground: #000000;
+    --popover: #ffffff;
+    --popover-foreground: #000000;
+    --primary: #000000;
+    --primary-foreground: #ffffff;
+    --secondary: #f8f9fa;
+    --secondary-foreground: #000000;
+    --muted: #f8f9fa;
+    --muted-foreground: #6c757d;
+    --accent: #f8f9fa;
+    --accent-foreground: #000000;
+    --destructive: #dc3545;
+    --border: #e9ecef;
+    --input: #ffffff;
+    --ring: #000000;
+}
+
+@layer base {
+    * {
+        border-color: var(--border);
+    }
+
+    body {
+        background-color: var(--background);
+        color: var(--foreground);
+        font-feature-settings: "rlig" 1, "calt" 1;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Remove default margins */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p {
+        margin: 0;
+    }
+
+    /* Clean scrollbar */
+    ::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer components {
+    /* Minimal button styles */
+    .btn-minimal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+        border: none;
+        border-radius: 0;
+        transition: opacity 200ms;
+        cursor: pointer;
+    }
+
+    .btn-minimal:hover {
+        opacity: 0.8;
+    }
+
+    .btn-minimal-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        background-color: transparent;
+        color: var(--foreground);
+        border: 1px solid var(--border);
+        border-radius: 0;
+        transition: all 200ms;
+        cursor: pointer;
+    }
+
+    .btn-minimal-outline:hover {
+        background-color: var(--muted);
+    }
+
+    /* Minimal card styles */
+    .card-minimal {
+        background-color: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* Typography scale matching reference */
+    .text-hero {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+    }
+
+    .text-section-title {
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+    }
+
+    .text-subtitle {
+        font-size: 1.125rem;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    /* Layout utilities */
+    .section-spacing {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+    @media (min-width: 1024px) {
+        .section-spacing {
+            padding-top: 8rem;
+            padding-bottom: 8rem;
+        }
+    }
+
+    .container-minimal {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 72rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+        .container-minimal {
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+    }
+
+    /* Minimal animations */
+    .fade-in {
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+}
+
+/* Remove all shadows and rounded corners globally */
+@layer utilities {
+    .no-shadow {
+        box-shadow: none !important;
+    }
+
+    .no-radius {
+        border-radius: 0 !important;
+    }
+
+    .sharp {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+}

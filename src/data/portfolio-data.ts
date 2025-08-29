@@ -1,5 +1,5 @@
 import type { PortfolioData } from "../types";
-import avatarImg from "../../public/remi_achji.jpg";
+import avatarImg from "../images/remi_achji.jpg";
 
 export const portfolioData: PortfolioData = {
     personalInfo: {
