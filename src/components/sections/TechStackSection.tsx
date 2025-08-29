@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import {
     FaReact,
     FaNodeJs,
@@ -38,6 +37,7 @@ import {
 import { Card } from "../ui/Card";
 import { portfolioData } from "../../data/portfolio-data";
 import type { TechCategory, Technology } from "../../types";
+import { cn } from "../../lib/utils";
 
 const techIcons = {
     FaReact,
@@ -73,76 +73,39 @@ const techIcons = {
 
 interface SkillCardProps {
     tech: Technology;
-    index: number;
 }
 
-const SkillCard: React.FC<SkillCardProps> = ({ tech, index }) => {
+const SkillCard: React.FC<SkillCardProps> = ({ tech }) => {
     const IconComponent = techIcons[tech.icon as keyof typeof techIcons];
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-                duration: 0.6,
-                delay: index * 0.1,
-                ease: "easeOut",
-            }}
-        >
-            <Card variant="outlined" className={`h-full`}>
-                <div className="flex h-full flex-col items-center p-6">
-                    {/* Top section with icon and name */}
-                    <div className="flex flex-col items-center">
-                        {/* Icon */}
-                        <div className={`mb-4 rounded-full bg-primary/10 p-3`}>
-                            <IconComponent className="h-8 w-8 text-primary" />
-                        </div>
-
-                        {/* Name */}
-                        <h3
-                            className={`mb-3 text-center text-lg font-semibold`}
-                        >
-                            {tech.name}
-                        </h3>
+        <div className="group">
+            <Card
+                variant="outlined"
+                className={`
+                  h-full transition-shadow
+                  hover:shadow-md
+                `}
+            >
+                <div className="p-4 text-center">
+                    <div
+                        className={`
+                          mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-lg
+                          bg-primary/10 transition-colors
+                          group-hover:bg-primary/20
+                        `}
+                    >
+                        <IconComponent className="h-6 w-6 text-primary" />
                     </div>
-
-                    {/* Description with fixed height */}
-                    <div className="flex min-h-[3rem] flex-1 items-start justify-center">
-                        <p className="line-clamp-2 text-center text-sm text-muted-foreground">
-                            {tech.description || ""}
-                        </p>
-                    </div>
-
-                    {/* Proficiency Bar */}
-                    {/* <div className="w-full">
-                        <div className="mb-2 flex items-center justify-between">
-                            <span className="text-sm font-medium">
-                                Proficiency
-                            </span>
-                            <span className="text-sm font-semibold text-primary">
-                                {tech.proficiency}%
-                            </span>
-                        </div>
-                        <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-                            <motion.div
-                                initial={{ width: 0 }}
-                                whileInView={{ width: `${tech.proficiency}%` }}
-                                viewport={{ once: true }}
-                                transition={{
-                                    duration: 1.5,
-                                    delay: index * 0.1 + 0.5,
-                                    ease: "easeOut",
-                                }}
-                                className={`
-                                  h-full rounded-full bg-gradient-to-r from-primary to-secondary
-                                `}
-                            />
-                        </div>
-                    </div> */}
+                    <h3 className="mb-2 font-medium text-foreground">
+                        {tech.name}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                        {tech.description}
+                    </p>
                 </div>
             </Card>
-        </motion.div>
+        </div>
     );
 };
 
@@ -166,114 +129,59 @@ const TechStackSection: React.FC = () => {
             ? technologies
             : technologies.filter((tech) => tech.category === selectedCategory);
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-            },
-        },
-    };
-
-    const categoryVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.5 },
-        },
-    };
-
     return (
-        <section id="tech-stack" className="bg-muted/30 py-20">
+        <section id="tech-stack" className="bg-muted/20 py-20">
             <div
                 className={`
-                  mx-auto max-w-7xl px-4
+                  mx-auto max-w-6xl px-4
                   sm:px-6
                   lg:px-8
                 `}
             >
                 {/* Section Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="mb-16 text-center"
-                >
-                    <h2
-                        className={`
-                          mb-4 text-3xl font-bold text-foreground
-                          md:text-4xl
-                        `}
-                    >
-                        Tech Stack & Skills
+                <div className="mb-12 text-center">
+                    <h2 className="mb-4 text-3xl font-bold text-foreground">
+                        Technologies & Tools
                     </h2>
                     <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-                        Technologies and tools I use to bring ideas to life
+                        Modern technologies I use to build performant and
+                        scalable applications
                     </p>
-                </motion.div>
+                </div>
 
                 {/* Category Filter */}
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    className="mb-12 flex flex-wrap justify-center gap-4"
-                >
+                <div className="mb-12 flex flex-wrap justify-center gap-3">
                     {categories.map((category) => (
-                        <motion.button
+                        <button
                             key={category}
-                            variants={categoryVariants}
                             onClick={() => setSelectedCategory(category)}
-                            className={`
-                              rounded-full px-6 py-3 font-medium transition-all duration-300
-                              ${
-                                  selectedCategory === category
-                                      ? `
-                                        bg-primary text-primary-foreground shadow-lg
-                                        shadow-primary/25
-                                      `
-                                      : `
-                                        border border-border bg-background text-foreground
-                                        hover:bg-primary/10 hover:text-primary
-                                      `
-                              }
-                            `}
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
+                            className={cn(
+                                "rounded-lg px-4 py-2 text-sm font-medium transition-colors",
+                                selectedCategory === category
+                                    ? "bg-primary text-primary-foreground"
+                                    : `
+                                      border border-border bg-background text-muted-foreground
+                                      hover:border-primary/50 hover:text-foreground
+                                    `
+                            )}
                         >
                             {category}
-                        </motion.button>
+                        </button>
                     ))}
-                </motion.div>
+                </div>
 
                 {/* Technologies Grid */}
-                <AnimatePresence mode="popLayout">
-                    <motion.div
-                        key={selectedCategory}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.5 }}
-                        className={`
-                          grid grid-cols-1 gap-6
-                          md:grid-cols-2
-                          lg:grid-cols-3
-                          xl:grid-cols-4
-                        `}
-                    >
-                        {filteredTechnologies.map((tech, index) => (
-                            <SkillCard
-                                key={tech.id}
-                                tech={tech}
-                                index={index}
-                            />
-                        ))}
-                    </motion.div>
-                </AnimatePresence>
+                <div
+                    className={`
+                      grid grid-cols-2 gap-4
+                      md:grid-cols-3
+                      lg:grid-cols-4
+                    `}
+                >
+                    {filteredTechnologies.map((tech) => (
+                        <SkillCard key={tech.id} tech={tech} />
+                    ))}
+                </div>
 
                 {/* Stats */}
                 {/* <motion.div

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import { HiMenu, HiX } from "react-icons/hi";
 import { Button } from "./ui/Button";
 import { useSmoothScroll, useScrollSpy } from "../lib/hooks";
@@ -34,165 +33,83 @@ const Navigation: React.FC = () => {
     };
 
     return (
-        <motion.nav
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
+        <nav
             className={cn(
-                "fixed top-0 right-0 left-0 z-50 transition-all duration-300",
+                "fixed top-0 left-0 right-0 z-50 transition-all duration-200",
                 isScrolled
-                    ? "border-b border-border bg-background/80 shadow-lg backdrop-blur-md"
+                    ? "bg-background/95 backdrop-blur-sm border-b border-border/50 shadow-sm"
                     : "bg-transparent"
             )}
         >
-            <div
-                className={`
-                  mx-auto max-w-7xl px-4
-                  sm:px-6
-                  lg:px-8
-                `}
-            >
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <div className="flex h-16 items-center justify-between">
                     {/* Logo */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="flex-shrink-0"
+                    <button
+                        onClick={() => scrollToSection("hero")}
+                        className="text-xl font-semibold text-foreground hover:text-primary transition-colors"
                     >
-                        <button
-                            onClick={() => scrollToSection("hero")}
-                            className={`
-                              text-xl font-bold text-foreground
-                            `}
-                        >
-                            {portfolioData.personalInfo.name
-                                .split(" ")
-                                .map((word, index) => (
-                                    <span key={index}>
-                                        {index === 0 ? word : word.charAt(0)}
-                                        {index === 0 && "."}
-                                    </span>
-                                ))}
-                        </button>
-                    </motion.div>
+                        R.A
+                    </button>
 
                     {/* Desktop Navigation */}
-                    <div
-                        className={`
-                          hidden
-                          md:block
-                        `}
-                    >
-                        <div className="ml-10 flex items-baseline space-x-8">
-                            {portfolioData.navigation.map((item, index) => (
-                                <motion.button
-                                    key={item.id}
-                                    initial={{ opacity: 0, y: -20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.1 * index }}
-                                    onClick={() => handleNavClick(item.href)}
-                                    className={cn(
-                                        `
-                                          relative px-3 py-2 text-sm font-medium
-                                        `,
-                                        activeSection === item.id
-                                            ? "text-primary"
-                                            : "text-foreground"
-                                    )}
-                                >
-                                    {item.label}
-                                    {activeSection === item.id && (
-                                        <motion.div
-                                            layoutId="activeSection"
-                                            className={`
-                                              absolute right-0 bottom-0 left-0 h-0.5 bg-primary
-                                            `}
-                                            transition={{
-                                                type: "spring",
-                                                stiffness: 380,
-                                                damping: 30,
-                                            }}
-                                        />
-                                    )}
-                                </motion.button>
-                            ))}
-                        </div>
+                    <div className="hidden md:flex items-center space-x-8">
+                        {portfolioData.navigation.map((item) => (
+                            <button
+                                key={item.id}
+                                onClick={() => handleNavClick(item.href)}
+                                className={cn(
+                                    "relative text-sm font-medium transition-colors py-2",
+                                    activeSection === item.id
+                                        ? "text-primary"
+                                        : "text-muted-foreground hover:text-foreground"
+                                )}
+                            >
+                                {item.label}
+                                {activeSection === item.id && (
+                                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full" />
+                                )}
+                            </button>
+                        ))}
                     </div>
 
                     {/* Mobile menu button */}
-                    <div className="md:hidden">
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={toggleMenu}
-                            className="text-foreground"
-                        >
-                            <AnimatePresence mode="wait">
-                                {isMenuOpen ? (
-                                    <motion.div
-                                        key="close"
-                                        initial={{ rotate: -90, opacity: 0 }}
-                                        animate={{ rotate: 0, opacity: 1 }}
-                                        exit={{ rotate: 90, opacity: 0 }}
-                                        transition={{ duration: 0.2 }}
-                                    >
-                                        <HiX className="h-6 w-6" />
-                                    </motion.div>
-                                ) : (
-                                    <motion.div
-                                        key="menu"
-                                        initial={{ rotate: 90, opacity: 0 }}
-                                        animate={{ rotate: 0, opacity: 1 }}
-                                        exit={{ rotate: -90, opacity: 0 }}
-                                        transition={{ duration: 0.2 }}
-                                    >
-                                        <HiMenu className="h-6 w-6" />
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </Button>
-                    </div>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={toggleMenu}
+                        className="md:hidden"
+                    >
+                        {isMenuOpen ? (
+                            <HiX className="h-5 w-5" />
+                        ) : (
+                            <HiMenu className="h-5 w-5" />
+                        )}
+                    </Button>
                 </div>
             </div>
 
             {/* Mobile Navigation Menu */}
-            <AnimatePresence>
-                {isMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className={`
-                          border-b border-border bg-background/95 backdrop-blur-md
-                          md:hidden
-                        `}
-                    >
-                        <div className="space-y-1 px-2 pt-2 pb-3">
-                            {portfolioData.navigation.map((item, index) => (
-                                <motion.button
-                                    key={item.id}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: 0.1 * index }}
-                                    onClick={() => handleNavClick(item.href)}
-                                    className={cn(
-                                        `
-                                          block w-full px-3 py-2 text-left text-base font-medium
-                                        `,
-                                        activeSection === item.id
-                                            ? "bg-primary/10 text-primary"
-                                            : "text-foreground"
-                                    )}
-                                >
-                                    {item.label}
-                                </motion.button>
-                            ))}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </motion.nav>
+            {isMenuOpen && (
+                <div className="md:hidden bg-background/95 backdrop-blur-sm border-b border-border/50">
+                    <div className="px-4 py-2 space-y-1">
+                        {portfolioData.navigation.map((item) => (
+                            <button
+                                key={item.id}
+                                onClick={() => handleNavClick(item.href)}
+                                className={cn(
+                                    "block w-full text-left px-3 py-2 text-sm font-medium transition-colors rounded-md",
+                                    activeSection === item.id
+                                        ? "text-primary bg-primary/10"
+                                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                                )}
+                            >
+                                {item.label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            )}
+        </nav>
     );
 };
 

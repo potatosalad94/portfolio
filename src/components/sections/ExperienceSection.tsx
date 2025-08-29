@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "motion/react";
 import { FaCalendarAlt, FaMapMarkerAlt, FaCheck } from "react-icons/fa";
 import { Card } from "../ui/Card";
 import { portfolioData } from "../../data/portfolio-data";
@@ -7,43 +6,15 @@ import type { Experience } from "../../types";
 
 interface ExperienceCardProps {
     experience: Experience;
-    index: number;
     isLast: boolean;
 }
 
 const ExperienceCard: React.FC<ExperienceCardProps> = ({
     experience,
-    index,
     isLast,
 }) => {
-    const cardVariants = {
-        hidden: {
-            opacity: 0,
-            y: 30,
-            scale: 0.95,
-        },
-        visible: {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            transition: {
-                duration: 0.6,
-                delay: index * 0.15,
-                ease: "easeOut" as const,
-            },
-        },
-    };
-
     return (
-        <motion.div
-            variants={cardVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className={`
-              ${!isLast ? "mb-8" : ""}
-            `}
-        >
+        <div className={!isLast ? "mb-8" : ""}>
             <Card variant="elevated" className="h-full">
                 <div className="p-6">
                     {/* Header with better spacing */}
@@ -112,31 +83,13 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
                         <ul className="space-y-3">
                             {experience.achievements.map(
                                 (achievement, achievementIndex) => (
-                                    <motion.li
+                                    <li
                                         key={achievementIndex}
-                                        initial={{ opacity: 0, x: -20 }}
-                                        whileInView={{
-                                            opacity: 1,
-                                            x: 0,
-                                        }}
-                                        viewport={{ once: true }}
-                                        transition={{
-                                            duration: 0.4,
-                                            delay:
-                                                index * 0.15 +
-                                                achievementIndex * 0.08 +
-                                                0.5,
-                                        }}
-                                        className={`
-                                          flex items-start gap-3 text-sm leading-relaxed
-                                          text-muted-foreground
-                                        `}
+                                        className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"
                                     >
-                                        <FaCheck
-                                            className={`mt-1 h-3.5 w-3.5 flex-shrink-0 text-primary`}
-                                        />
+                                        <FaCheck className="mt-1 h-3.5 w-3.5 flex-shrink-0 text-primary" />
                                         <span>{achievement}</span>
-                                    </motion.li>
+                                    </li>
                                 )
                             )}
                         </ul>
@@ -153,38 +106,18 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
                         </h4>
                         <div className="flex flex-wrap gap-2">
                             {experience.technologies.map((tech, techIndex) => (
-                                <motion.span
+                                <span
                                     key={techIndex}
-                                    initial={{
-                                        opacity: 0,
-                                        scale: 0.8,
-                                    }}
-                                    whileInView={{
-                                        opacity: 1,
-                                        scale: 1,
-                                    }}
-                                    viewport={{ once: true }}
-                                    transition={{
-                                        duration: 0.3,
-                                        delay:
-                                            index * 0.15 +
-                                            techIndex * 0.03 +
-                                            0.7,
-                                    }}
-                                    className={`
-                                      rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-medium
-                                      text-primary transition-colors
-                                      hover:bg-primary/20
-                                    `}
+                                    className="rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
                                 >
                                     {tech}
-                                </motion.span>
+                                </span>
                             ))}
                         </div>
                     </div>
                 </div>
             </Card>
-        </motion.div>
+        </div>
     );
 };
 
@@ -193,34 +126,17 @@ const ExperienceSection: React.FC = () => {
 
     return (
         <section id="experience" className="bg-background py-20">
-            <div
-                className={`
-                  mx-auto max-w-7xl px-4
-                  sm:px-6
-                  lg:px-8
-                `}
-            >
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="mb-16 text-center"
-                >
-                    <h2
-                        className={`
-                          mb-4 text-3xl font-bold text-foreground
-                          md:text-4xl
-                        `}
-                    >
+                <div className="mb-16 text-center">
+                    <h2 className="mb-4 text-3xl font-bold text-foreground">
                         Professional Experience
                     </h2>
                     <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-                        My journey through different roles and companies,
-                        building expertise and delivering results
+                        Building exceptional products and leading teams across
+                        diverse industries
                     </p>
-                </motion.div>
+                </div>
 
                 {/* Experience Cards */}
                 <div className="mx-auto max-w-4xl">
@@ -229,7 +145,6 @@ const ExperienceSection: React.FC = () => {
                             <ExperienceCard
                                 key={experience.id}
                                 experience={experience}
-                                index={index}
                                 isLast={index === experiences.length - 1}
                             />
                         ))}
@@ -237,83 +152,40 @@ const ExperienceSection: React.FC = () => {
                 </div>
 
                 {/* Summary Stats */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.5 }}
-                    className={`
-                      mt-20 grid grid-cols-1 gap-6
-                      md:grid-cols-2
-                      lg:grid-cols-4
-                    `}
-                >
-                    <Card variant="outlined" className="text-center">
-                        <div className="p-6">
-                            <motion.div
-                                initial={{ scale: 0 }}
-                                whileInView={{ scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6, delay: 0.7 }}
-                                className="mb-2 text-3xl font-bold text-primary"
-                            >
-                                5+
-                            </motion.div>
-                            <p className="text-muted-foreground">
-                                Years Experience
-                            </p>
+                <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div className="text-center">
+                        <div className="text-2xl font-bold text-primary mb-1">
+                            5+
                         </div>
-                    </Card>
-
-                    <Card variant="outlined" className="text-center">
-                        <div className="p-6">
-                            <motion.div
-                                initial={{ scale: 0 }}
-                                whileInView={{ scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6, delay: 0.8 }}
-                                className="mb-2 text-3xl font-bold text-primary"
-                            >
-                                {experiences.length}
-                            </motion.div>
-                            <p className="text-muted-foreground">Companies</p>
+                        <p className="text-sm text-muted-foreground">
+                            Years Experience
+                        </p>
+                    </div>
+                    <div className="text-center">
+                        <div className="text-2xl font-bold text-primary mb-1">
+                            {experiences.length}
                         </div>
-                    </Card>
-
-                    <Card variant="outlined" className="text-center">
-                        <div className="p-6">
-                            <motion.div
-                                initial={{ scale: 0 }}
-                                whileInView={{ scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6, delay: 0.9 }}
-                                className="mb-2 text-3xl font-bold text-primary"
-                            >
-                                50+
-                            </motion.div>
-                            <p className="text-muted-foreground">
-                                Projects Delivered
-                            </p>
+                        <p className="text-sm text-muted-foreground">
+                            Companies
+                        </p>
+                    </div>
+                    <div className="text-center">
+                        <div className="text-2xl font-bold text-primary mb-1">
+                            50+
                         </div>
-                    </Card>
-
-                    <Card variant="outlined" className="text-center">
-                        <div className="p-6">
-                            <motion.div
-                                initial={{ scale: 0 }}
-                                whileInView={{ scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6, delay: 1.0 }}
-                                className="mb-2 text-3xl font-bold text-primary"
-                            >
-                                100K+
-                            </motion.div>
-                            <p className="text-muted-foreground">
-                                Users Impacted
-                            </p>
+                        <p className="text-sm text-muted-foreground">
+                            Projects
+                        </p>
+                    </div>
+                    <div className="text-center">
+                        <div className="text-2xl font-bold text-primary mb-1">
+                            100K+
                         </div>
-                    </Card>
-                </motion.div>
+                        <p className="text-sm text-muted-foreground">
+                            Users Reached
+                        </p>
+                    </div>
+                </div>
             </div>
         </section>
     );

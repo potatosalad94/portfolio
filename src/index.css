@@ -158,5 +158,72 @@ h1 {
     }
     body {
         @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-background;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-border rounded-full;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-border/80;
+    }
+}
+
+@layer components {
+    /* Professional typography improvements */
+    .prose-enhanced {
+        @apply leading-relaxed;
+        line-height: 1.6;
+    }
+
+    /* Subtle animations that feel professional */
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Professional button improvements */
+    .btn-professional {
+        @apply transition-all duration-200 ease-out;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1),
+            0 1px 2px -1px rgb(0 0 0 / 0.1);
+    }
+
+    .btn-professional:hover {
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+            0 2px 4px -2px rgb(0 0 0 / 0.1);
+        transform: translateY(-1px);
+    }
+
+    /* Card improvements */
+    .card-professional {
+        @apply transition-all duration-200 ease-out;
+        border: 1px solid hsl(var(--border));
+    }
+
+    .card-professional:hover {
+        border-color: hsl(var(--border) / 0.8);
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+            0 2px 4px -2px rgb(0 0 0 / 0.1);
     }
 }

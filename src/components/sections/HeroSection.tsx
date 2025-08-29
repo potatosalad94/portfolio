@@ -1,12 +1,6 @@
 import React from "react";
 import { motion } from "motion/react";
-import {
-    FaGithub,
-    FaLinkedin,
-    FaTwitter,
-    FaDribbble,
-    FaChevronDown,
-} from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaArrowDown } from "react-icons/fa";
 import { Button } from "../ui/Button";
 import { useSmoothScroll } from "../../lib/hooks";
 import { portfolioData } from "../../data/portfolio-data";
@@ -14,272 +8,122 @@ import { portfolioData } from "../../data/portfolio-data";
 const socialIcons = {
     FaGithub,
     FaLinkedin,
-    FaTwitter,
-    FaDribbble,
 };
 
 const HeroSection: React.FC = () => {
     const { scrollToSection } = useSmoothScroll();
     const { personalInfo } = portfolioData;
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                delayChildren: 0.3,
-                staggerChildren: 0.2,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: {
-                duration: 0.6,
-                ease: "easeOut" as const,
-            },
-        },
-    };
-
-    const avatarVariants = {
-        hidden: { scale: 0, opacity: 0 },
-        visible: {
-            scale: 1,
-            opacity: 1,
-            transition: {
-                duration: 0.8,
-                ease: "easeOut" as const,
-            },
-        },
-    };
-
-    const floatingAnimation = {
-        y: [-10, 10, -10],
-        transition: {
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut" as const,
-        },
-    };
-
     return (
         <section
             id="hero"
-            className="relative flex min-h-screen items-center justify-center overflow-hidden"
+            className="relative min-h-screen flex items-center bg-background"
         >
-            {/* Background Gradient */}
-            <div
-                className={`
-                  absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-secondary/10
-                `}
-            />
-
-            {/* Animated Background Elements */}
-            <motion.div
-                animate={{
-                    scale: [1, 1.1, 1],
-                    rotate: [0, 180, 360],
-                }}
-                transition={{
-                    duration: 20,
-                    repeat: Infinity,
-                    ease: "linear",
-                }}
-                className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-primary/5 blur-3xl"
-            />
-            <motion.div
-                animate={{
-                    scale: [1.1, 1, 1.1],
-                    rotate: [360, 180, 0],
-                }}
-                transition={{
-                    duration: 15,
-                    repeat: Infinity,
-                    ease: "linear",
-                }}
-                className={`
-                  absolute right-1/4 bottom-1/4 h-96 w-96 rounded-full bg-secondary/5 blur-3xl
-                `}
-            />
-
-            <div
-                className={`
-                  relative z-10 mx-auto max-w-7xl px-4
-                  sm:px-6
-                  lg:px-8
-                `}
-            >
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className="text-center"
-                >
-                    {/* Avatar */}
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    {/* Content */}
                     <motion.div
-                        variants={avatarVariants}
-                        className="mb-8 flex justify-center"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="space-y-6"
                     >
-                        <motion.div
-                            animate={floatingAnimation}
-                            className="relative"
-                        >
-                            <div
-                                className={`
-                                  h-32 w-32 overflow-hidden rounded-full shadow-2xl ring-4
-                                  ring-primary/20
-                                  md:h-40 md:w-40
-                                `}
+                        <div className="space-y-2">
+                            <p className="text-sm font-medium text-primary tracking-wide uppercase">
+                                Frontend Developer
+                            </p>
+                            <h1 className="text-4xl lg:text-5xl font-bold text-foreground leading-tight">
+                                Hi, I'm{" "}
+                                <span className="text-primary">
+                                    {personalInfo.name.split(" ")[0]}
+                                </span>
+                            </h1>
+                        </div>
+
+                        <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
+                            I craft exceptional digital experiences using modern
+                            technologies. Currently building financial products
+                            in Dubai with a focus on performance, accessibility,
+                            and user experience.
+                        </p>
+
+                        <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                            <Button
+                                size="lg"
+                                onClick={() => scrollToSection("projects")}
+                                className="shadow-lg"
                             >
+                                View Projects
+                            </Button>
+                            <Button
+                                variant="outline"
+                                size="lg"
+                                onClick={() => scrollToSection("contact")}
+                            >
+                                Let's Talk
+                            </Button>
+                        </div>
+
+                        {/* Social Links */}
+                        <div className="flex items-center gap-4 pt-4">
+                            <span className="text-sm text-muted-foreground">
+                                Connect:
+                            </span>
+                            {personalInfo.socialLinks.map((social) => {
+                                const IconComponent =
+                                    socialIcons[
+                                        social.icon as keyof typeof socialIcons
+                                    ];
+                                return (
+                                    <a
+                                        key={social.platform}
+                                        href={social.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="p-2 text-muted-foreground hover:text-primary transition-colors"
+                                    >
+                                        <IconComponent className="h-5 w-5" />
+                                    </a>
+                                );
+                            })}
+                        </div>
+                    </motion.div>
+
+                    {/* Profile Image */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.5, delay: 0.2 }}
+                        className="flex justify-center lg:justify-end"
+                    >
+                        <div className="relative">
+                            <div className="w-80 h-80 rounded-2xl overflow-hidden shadow-2xl">
                                 <img
                                     src={personalInfo.avatar}
                                     alt={personalInfo.name}
-                                    className="h-full w-full object-cover"
+                                    className="w-full h-full object-cover"
                                 />
                             </div>
-                            <motion.div
-                                animate={{
-                                    scale: [1, 1.2, 1],
-                                    opacity: [0.5, 1, 0.5],
-                                }}
-                                transition={{
-                                    duration: 2,
-                                    repeat: Infinity,
-                                    ease: "easeInOut",
-                                }}
-                                className="absolute inset-0 rounded-full ring-4 ring-primary/30"
-                            />
-                        </motion.div>
+                            {/* Subtle accent */}
+                            <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/10 rounded-2xl -z-10"></div>
+                        </div>
                     </motion.div>
+                </div>
 
-                    {/* Name and Title */}
-                    <motion.h1
-                        variants={itemVariants}
-                        className={`
-                          mb-4 text-4xl font-bold text-foreground
-                          md:text-6xl
-                          lg:text-7xl
-                        `}
+                {/* Scroll indicator */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1 }}
+                    className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+                >
+                    <button
+                        onClick={() => scrollToSection("tech-stack")}
+                        className="p-2 text-muted-foreground hover:text-primary transition-colors"
+                        aria-label="Scroll to next section"
                     >
-                        <span
-                            className={`
-                              bg-gradient-to-r from-primary to-secondary bg-clip-text
-                              text-transparent
-                            `}
-                        >
-                            {personalInfo.name}
-                        </span>
-                    </motion.h1>
-
-                    <motion.h2
-                        variants={itemVariants}
-                        className={`
-                          mb-6 text-xl text-muted-foreground
-                          md:text-2xl
-                          lg:text-3xl
-                        `}
-                    >
-                        {personalInfo.title}
-                    </motion.h2>
-
-                    {/* Tagline */}
-                    <motion.p
-                        variants={itemVariants}
-                        className={`
-                          mx-auto mb-8 max-w-2xl text-lg text-foreground/80
-                          md:text-xl
-                        `}
-                    >
-                        {personalInfo.tagline}
-                    </motion.p>
-
-                    {/* Bio */}
-                    <motion.p
-                        variants={itemVariants}
-                        className={`
-                          mx-auto mb-10 max-w-3xl text-base leading-relaxed text-muted-foreground
-                          md:text-lg
-                        `}
-                    >
-                        {personalInfo.bio}
-                    </motion.p>
-
-                    {/* CTA Buttons */}
-                    <motion.div
-                        variants={itemVariants}
-                        className={`
-                          mb-12 flex flex-col justify-center gap-4
-                          sm:flex-row
-                        `}
-                    >
-                        <Button
-                            size="lg"
-                            onClick={() => scrollToSection("projects")}
-                            className="group"
-                        >
-                            View My Work
-                            <motion.span
-                                className="ml-2"
-                                animate={{ x: [0, 5, 0] }}
-                                transition={{ duration: 1.5, repeat: Infinity }}
-                            >
-                                →
-                            </motion.span>
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="lg"
-                            onClick={() => scrollToSection("contact")}
-                        >
-                            Get In Touch
-                        </Button>
-                    </motion.div>
-
-                    {/* Social Links */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="mb-16 flex justify-center space-x-6"
-                    >
-                        {personalInfo.socialLinks.map((social) => {
-                            const IconComponent =
-                                socialIcons[
-                                    social.icon as keyof typeof socialIcons
-                                ];
-                            return (
-                                <a
-                                    key={social.platform}
-                                    href={social.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="rounded-full p-3 text-muted-foreground"
-                                >
-                                    <IconComponent className="h-6 w-6" />
-                                </a>
-                            );
-                        })}
-                    </motion.div>
-
-                    {/* Scroll Indicator */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="flex flex-col items-center"
-                    >
-                        <p className="mb-4 text-sm text-muted-foreground">
-                            Scroll to explore
-                        </p>
-                        <motion.button
-                            onClick={() => scrollToSection("tech-stack")}
-                            animate={{ y: [0, 8, 0] }}
-                            transition={{ duration: 2, repeat: Infinity }}
-                            className="p-2 text-primary"
-                        >
-                            <FaChevronDown className="h-6 w-6" />
-                        </motion.button>
-                    </motion.div>
+                        <FaArrowDown className="h-4 w-4" />
+                    </button>
                 </motion.div>
             </div>
         </section>
